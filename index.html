@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biologics Indication Assistant - BiA</title>
+<style>
+:root{--blue:#1f4f7a;--blue-dark:#173d5f;--gold:#e0b128;--text:#18364d;--muted:#5c7184;--card:#f6f8fa;--line:#cfd9e1;--success:#1e6a46;--success-bg:#edf8f1;--danger:#b33d31;--danger-bg:#fcf0ee;--warning:#8a6412;--warning-bg:#fff7e2}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:repeating-linear-gradient(-12deg, rgba(31,79,122,.06) 0 2px, transparent 2px 14px),linear-gradient(180deg,#f7f9fb 0%,#edf2f6 100%);padding-bottom:64px}
+.hero{background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:#fff;border-bottom:6px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}.hero .wrap{padding-top:28px;padding-bottom:24px}
+.badge{display:inline-block;background:var(--gold);color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border-radius:4px;padding:8px 12px;margin-bottom:14px}
+h1{margin:0 0 8px;font-size:34px;line-height:1.08}.sub{margin:0;max-width:940px;font-size:16px;line-height:1.5;opacity:.96}
+.page{max-width:1120px;margin:24px auto 0;padding:0 18px;display:grid;grid-template-columns:1.22fr .78fr;gap:22px}
+.card{background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(23,61,95,.08)}
+.card-head{background:var(--blue);color:#fff;padding:18px 22px;border-bottom:5px solid var(--gold);font-size:20px;font-weight:700}
+.card-body{padding:22px} h2.section{margin:0 0 16px;font-size:28px;color:var(--blue-dark);line-height:1.1}
+.block-title{margin:0 0 12px;font-size:20px;color:var(--blue-dark);font-weight:800}.block-note{margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.45}
+.criteria{display:grid;gap:16px}.criterion{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--gold);border-radius:16px;padding:18px 18px 18px 16px}
+.criterion.pre{border-left-color:var(--blue);background:linear-gradient(180deg,#f7fbff 0%,#f0f6fb 100%)}
+.criterion-wrap{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start}
+.criterion input[type="checkbox"]{appearance:none;width:32px;height:32px;margin:0;border:3px solid #909090;border-radius:9px;background:#fff;cursor:pointer;position:relative;margin-top:2px}
+.criterion input[type="checkbox"]:checked{border-color:var(--blue);background:var(--blue)}
+.criterion input[type="checkbox"]:checked::after{content:"";position:absolute;left:8px;top:2px;width:9px;height:17px;border:solid white;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.criterion strong{display:block;font-size:18px;color:var(--blue-dark);margin-bottom:8px;line-height:1.25}.criterion p{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+.divider{height:1px;background:linear-gradient(90deg, transparent, #c9d6e1, transparent);margin:22px 0}
+.aside-stack{display:grid;gap:16px}.metric{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.metric .label{text-transform:uppercase;font-size:13px;letter-spacing:.5px;font-weight:700;color:#54708a;margin-bottom:8px}
+.metric .big{font-size:52px;font-weight:800;color:var(--blue-dark);line-height:1}.metric .mid{font-size:24px;font-weight:800;color:var(--blue-dark);line-height:1.2}
+.result{border-radius:16px;padding:18px;font-size:17px;line-height:1.45;font-weight:700;border:1px solid var(--line)}
+.eligible{background:var(--success-bg);color:var(--success);border-color:#c7e3d1}.incomplete{background:var(--warning-bg);color:var(--warning);border-color:#ecd89a}.not-eligible{background:var(--danger-bg);color:var(--danger);border-color:#ebc0ba}
+.pill{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06)}
+.action-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btns{display:grid;gap:12px} button{border:0;cursor:pointer;border-radius:12px;padding:15px 16px;font-size:16px;font-weight:800;transition:.15s transform ease,.15s opacity ease} button:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:#fff}.btn-secondary{background:var(--gold);color:#fff}.btn-light{background:#edf3f8;color:var(--blue-dark);border:1px solid var(--line)}
+.help{font-size:13px;color:var(--muted);line-height:1.5;margin-top:10px}.hidden{display:none}
+.details{max-width:1120px;margin:22px auto 0;padding:0 18px}.details .card-body{padding-top:24px}.subhead{font-size:20px;color:var(--blue-dark);font-weight:800;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;margin-bottom:8px;font-size:14px;font-weight:800;color:var(--blue-dark)}
+input[type="text"],input[type="date"],input[type="number"],textarea{width:100%;border:1px solid #bfd0dd;border-radius:12px;padding:13px 14px;font-size:15px;background:#fff;color:var(--text);outline:none}
+textarea{min-height:110px;resize:vertical;line-height:1.45}.full{grid-column:1/-1}
+.consent{background:#f9fbfd;border:1px solid #d6e1ea;border-radius:14px;padding:16px;margin-top:20px}.consent h4{margin:0 0 10px;font-size:18px;color:var(--blue-dark)}.consent p{margin:0 0 12px;font-size:14px;color:var(--muted);line-height:1.55}
+.consent .check{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}.consent input[type="checkbox"]{width:20px;height:20px;margin-top:2px}
+.footer-fixed{position:fixed;left:0;right:0;bottom:0;background:rgba(23,61,95,.97);color:#fff;text-align:center;padding:10px 14px;font-size:12px;letter-spacing:.3px;z-index:10;border-top:3px solid var(--gold)}
+@media (max-width:920px){.page{grid-template-columns:1fr}.grid{grid-template-columns:1fr}h1{font-size:28px}.metric .big{font-size:44px}.criterion strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="badge">Pocket guide · EUFOREA</div><h1>Biologics Indication Assistant - BiA</h1><p class="sub">Descubra se o seu paciente preenche os critérios do EUFOREA para indicação de imunobiológicos</p></div></header>
+
+<main class="page">
+<section class="card"><div class="card-head">Critérios de elegibilidade</div><div class="card-body"><h2 class="section">Avaliação inicial</h2>
+
+<div><p class="block-title">Pré-requisito cirúrgico</p><p class="block-note">Este bloco fica separado dos 5 critérios. A pontuação isolada não basta sem o enquadramento cirúrgico adequado.</p>
+<div class="criteria">
+<div class="criterion pre"><div class="criterion-wrap"><input type="checkbox" id="cirurgiaPrevia"><div><strong>Cirurgia sinusal prévia</strong><p>Marque quando o paciente já tiver sido submetido a procedimento cirúrgico sinusal prévio.</p></div></div></div>
+<div class="criterion pre"><div class="criterion-wrap"><input type="checkbox" id="naoPodeOperar"><div><strong>Contraindicação ou impossibilidade cirúrgica</strong><p>Marque quando houver inviabilidade cirúrgica clínica, anatômica ou funcional devidamente caracterizada.</p></div></div></div>
+</div></div>
+
+<div class="divider"></div>
+
+<div><p class="block-title">Cinco critérios de indicação</p><p class="block-note">A pontuação abaixo soma apenas os cinco critérios clínicos usados na avaliação de elegibilidade.</p>
+<div class="criteria">
+<div class="criterion"><div class="criterion-wrap"><input type="checkbox" id="c3" class="crit"><div><strong>1. Qualidade de vida</strong><p>Pode ser apoiado por SNOT-22 elevado, VAS alto e limitação funcional relevante.</p></div></div></div>
+<div class="criterion"><div class="criterion-wrap"><input type="checkbox" id="c2" class="crit"><div><strong>2. Uso de corticoide</strong><p>Inclui necessidade recorrente de corticoterapia sistêmica ou impossibilidade de uso por riscos e efeitos adversos.</p></div></div></div>
+<div class="criterion"><div class="criterion-wrap"><input type="checkbox" id="c5" class="crit"><div><strong>3. Asma / bronquite</strong><p>Asma associada documentada no contexto do paciente com CRSwNP.</p></div></div></div>
+<div class="criterion"><div class="criterion-wrap"><input type="checkbox" id="c4" class="crit"><div><strong>4. Teste de olfato</strong><p>Hiposmia ou anosmia clinicamente relevante e persistente.</p></div></div></div>
+<div class="criterion"><div class="criterion-wrap"><input type="checkbox" id="c1" class="crit"><div><strong>5. Inflamação tipo 2</strong><p>Eosinófilos sanguíneos ≥ 150 células/µL e/ou eosinofilia tecidual ≥ 10 por campo.</p></div></div></div>
+</div></div>
+
+</div></section>
+
+<aside class="card"><div class="card-head">Conclusão e exportação</div><div class="card-body"><div class="aside-stack">
+<div class="metric"><div class="label">Pontuação dos 5 critérios</div><div class="big" id="score">0/5</div></div>
+<div class="metric"><div class="label">Situação do pré-requisito cirúrgico</div><div class="mid" id="preReqStatus">Não atendido</div></div>
+<div id="resultBox" class="result not-eligible">Ainda não elegível pelo modelo atual.<div class="pill" id="resultPill">Não elegível no momento</div></div>
+<div class="action-box">
+<div class="btns">
+<button type="button" class="btn-light" id="btnPdf">Gerar resultado em PDF</button>
+<button type="button" class="btn-secondary" id="btnOpenLaudo">Gerar relatório médico</button>
+</div>
+</div>
+</div></div></aside>
+</main>
+
+<section class="details hidden" id="detailsSection"><div class="card"><div class="card-head">Campos complementares para o relatório médico</div><div class="card-body"><p class="subhead">Etapa complementar</p>
+<div class="grid">
+<div class="field"><label for="idade">Idade do paciente</label><input type="number" id="idade" placeholder="Ex.: 38"></div>
+<div class="field"><label for="dataLaudo">Data do relatório</label><input type="date" id="dataLaudo"></div>
+<div class="field"><label for="imunobiologico">Imunobiológico solicitado</label><input type="text" id="imunobiologico" placeholder="Ex.: Dupilumabe"></div>
+<div class="field"><label for="apresentacao">Apresentação / posologia</label><input type="text" id="apresentacao" placeholder="Ex.: Dupixent 300 mg SC a cada 2 semanas"></div>
+<div class="field full"><label for="diagnostico">Diagnóstico principal</label><input type="text" id="diagnostico" value="Rinossinusite crônica com polipose nasossinusal"></div>
+<div class="field"><label for="snot22">SNOT-22</label><input type="number" id="snot22" placeholder="Ex.: 61"></div>
+<div class="field"><label for="nps">NPS / extensão da polipose</label><input type="text" id="nps" placeholder="Ex.: NPS 8 de 8"></div>
+<div class="field"><label for="eos">Eosinófilos séricos (células/µL)</label><input type="number" id="eos" placeholder="Ex.: 610"></div>
+<div class="field"><label for="histologia">Eosinófilos teciduais (por campo)</label><input type="number" id="histologia" placeholder="Ex.: 18"></div>
+<div class="field full"><label for="resumoLivre">Parágrafo inicial do caso</label><textarea id="resumoLivre" placeholder="Ex.: Paciente 38 anos, previamente hígido, submetido a 2 cirurgias endoscópicas endonasais..."></textarea></div>
+<div class="field full"><label for="linhaTempo">Linha do tempo clínica</label><textarea id="linhaTempo" placeholder="Ex.: 2019 - diagnóstico...&#10;2020 - primeira cirurgia...&#10;2023 - segunda cirurgia...&#10;2025 - recidiva extensa..."></textarea></div>
+<div class="field full"><label for="tratamentos">Tratamento medicamentoso prévio / falhas terapêuticas</label><textarea id="tratamentos" placeholder="Ex.: Pulmicort nasal, cursos de corticoide sistêmico, cirurgia prévia, recidiva apesar do controle tópico."></textarea></div>
+<div class="field full"><label for="achados">Achados clínicos e endoscópicos / radiológicos</label><textarea id="achados" placeholder="Ex.: anosmia, cefaleia importante, obstrução completa à esquerda e quase completa à direita, polipose extensa."></textarea></div>
+<div class="field full"><label for="justificativaCirurgia">Justificativa sobre limitação de nova cirurgia</label><textarea id="justificativaCirurgia" placeholder="Ex.: Até o momento, não há evidência científica de que uma terceira cirurgia controle a doença e evite recidiva."></textarea></div>
+</div>
+<div class="consent"><h4>Ciência sobre privacidade e tratamento de dados</h4><p>Ao gerar o relatório, você declara ciência de que as informações clínicas inseridas nesta etapa serão tratadas exclusivamente para elaboração do documento médico.</p>
+<div class="check"><input type="checkbox" id="lgpdConsent"><label for="lgpdConsent">Li e estou ciente do tratamento das informações clínicas informadas nesta etapa para geração do relatório.</label></div></div>
+<div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px">
+<button type="button" class="btn-primary" id="btnGerarLaudo">Gerar relatório Word</button>
+<button type="button" class="btn-light" id="btnExemplo">Preencher exemplo</button>
+</div>
+<div class="help" style="margin-top:12px">O relatório é gerado em texto corrido, com checklist por extenso e referências bibliográficas ao final.</div>
+</div></div></section>
+
+<div class="footer-fixed">Hi5 all rights reserved.</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id), critIds=['c1','c2','c3','c4','c5'];
+const SHEET_WEBAPP_URL='https://script.google.com/macros/s/AKfycbyljYYbrYSe51vXn1MEmaNIfFJs5r0D3bAkcJKVLBvusrVrvwby97tJ2vnDpbeJOZc1vg/exec';
+const d=new Date(), off=d.getTimezoneOffset(); $('dataLaudo').value=new Date(d.getTime()-off*60000).toISOString().slice(0,10);
+
+function countCriteria(){ return critIds.reduce((a,id)=>a+($(id).checked?1:0),0); }
+function preReqMet(){ return $('cirurgiaPrevia').checked || $('naoPodeOperar').checked; }
+
+function updateUI(){
+ const pts=countCriteria(), pre=preReqMet(); $('score').textContent=pts+'/5'; $('preReqStatus').textContent=pre?'Atendido':'Não atendido';
+ const box=$('resultBox'), pill=$('resultPill');
+ if(pre && pts>=3){ box.className='result eligible'; box.firstChild.textContent='Elegível pelo modelo atual: pré-requisito cirúrgico atendido e presença de 3 ou mais critérios.'; pill.textContent='Elegível';}
+ else if(!pre && pts>=3){ box.className='result incomplete'; box.firstChild.textContent='Pontuação suficiente, porém sem pré-requisito cirúrgico documentado.'; pill.textContent='Elegibilidade incompleta';}
+ else { box.className='result not-eligible'; box.firstChild.textContent='Ainda não elegível pelo modelo atual.'; pill.textContent='Não elegível no momento';}
+}
+
+function yesNo(v){ return v?'X':' '; }
+function simNao(v){ return v?'Sim':'Não'; }
+function val(id){ return ($(id)&&$(id).value?$(id).value.trim():''); }
+
+function baseSummary(){
+ const pts=countCriteria(), pre=preReqMet(), eligible=pre&&pts>=3;
+ return {
+  criterios:pts,
+  preReq:pre?'Atendido':'Não atendido',
+  elegibilidade:eligible?'Elegível':(!pre&&pts>=3?'Elegibilidade incompleta':'Não elegível'),
+  cirurgiaPrevia:simNao($('cirurgiaPrevia').checked),
+  impossibilidadeCirurgica:simNao($('naoPodeOperar').checked),
+  c1:simNao($('c1').checked),
+  c2:simNao($('c2').checked),
+  c3:simNao($('c3').checked),
+  c4:simNao($('c4').checked),
+  c5:simNao($('c5').checked)
+ };
+}
+
+async function saveToSheet(payload, mode){
+ try{
+  const res=await fetch(SHEET_WEBAPP_URL,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(Object.assign({mode},payload))
+  });
+  if(!res.ok) throw new Error('Falha HTTP '+res.status);
+  return await res.json().catch(()=>({ok:true}));
+ }catch(err){
+  console.error('Erro ao gravar na planilha:', err);
+  return {ok:false,error:String(err)};
+ }
+}
+
+function printPdfAnonymous(){
+ const s=baseSummary();
+ const html=`<html><head><meta charset="utf-8"><title>Resultado resumido CRSwNP</title><style>body{font-family:Arial,Helvetica,sans-serif;color:#18364d;padding:30px;line-height:1.5}h1{color:#1f4f7a;margin:0 0 10px}.tag{display:inline-block;background:#e0b128;color:#fff;padding:6px 10px;border-radius:4px;font-weight:700;margin-bottom:16px}.box{border:1px solid #ccd8e2;border-radius:12px;padding:16px;margin:14px 0}.k{font-size:12px;text-transform:uppercase;color:#5c7184;font-weight:700;letter-spacing:.4px}.v{font-size:22px;font-weight:800;color:#173d5f}ul{padding-left:18px}.foot{margin-top:20px;font-size:12px;color:#65798c}</style></head><body><div class="tag">Resultado resumido sem identificação</div><h1>Biologics Indication Assistant - BiA</h1><div class="box"><div class="k">Pontuação dos 5 critérios</div><div class="v">${s.criterios}/5</div></div><div class="box"><div class="k">Pré-requisito cirúrgico</div><div class="v" style="font-size:18px">${s.preReq}</div></div><div class="box"><div class="k">Conclusão</div><div class="v" style="font-size:18px">${s.elegibilidade}</div></div><div class="box"><div class="k">Critérios marcados</div><ul><li>Qualidade de vida: ${s.c3}</li><li>Uso de corticoide: ${s.c2}</li><li>Asma / bronquite: ${s.c5}</li><li>Teste de olfato: ${s.c4}</li><li>Inflamação tipo 2: ${s.c1}</li><li>Cirurgia sinusal prévia: ${s.cirurgiaPrevia}</li><li>Impossibilidade cirúrgica: ${s.impossibilidadeCirurgica}</li></ul></div><div class="foot">Documento sem nome e sem prontuário. Hi5 all rights reserved.</div></body></html>`;
+ const w=window.open('','_blank'); w.document.open(); w.document.write(html); w.document.close(); setTimeout(()=>w.print(),350);
+}
+
+function makeChecklistLine(mark,text){ return `( ${mark} ) ${text}`; }
+
+function laudoExtenso(){
+ const s=baseSummary(), idade=val('idade')||'[idade]', diagnostico=val('diagnostico')||'Rinossinusite crônica com polipose nasossinusal', imuno=val('imunobiologico')||'Dupilumabe', apresentacao=val('apresentacao')||'[especificar apresentação e posologia]',
+ snot=val('snot22')||'[não informado]', nps=val('nps')||'[não informado]', eos=val('eos')||'[não informado]', histologia=val('histologia')||'[não informado]',
+ resumoLivre=val('resumoLivre')||'Paciente em acompanhamento por rinossinusite crônica com polipose nasossinusal, com persistência e recidiva da doença apesar do tratamento instituído.',
+ linhaTempo=val('linhaTempo')||'Linha do tempo clínica não informada.', tratamentos=val('tratamentos')||'Tratamento prévio não informado.', achados=val('achados')||'Achados clínicos adicionais não informados.',
+ justificativaCirurgia=val('justificativaCirurgia')||'No cenário atual, entende-se que nova abordagem cirúrgica isolada não oferece perspectiva consistente de controle duradouro da doença.',
+ criterioCount=countCriteria(), statusCir=$('cirurgiaPrevia').checked?'já submetido à sinusectomia':($('naoPodeOperar').checked?'com contraindicação cirúrgica':'sem enquadramento cirúrgico documentado');
+ const conclusao=s.elegibilidade==='Elegível'
+ ?`Uma vez que apresenta ${criterioCount} dos 5 critérios acima, associados ao enquadramento cirúrgico adequado, e considerando a persistência da atividade inflamatória apesar do tratamento clínico e/ou cirúrgico prévio, indico a prescrição do imunobiológico ${imuno}. Prescrevo o uso de ${apresentacao}.`
+ :s.elegibilidade==='Elegibilidade incompleta'
+ ?`Embora o caso apresente ${criterioCount} dos 5 critérios clínicos, ainda é necessário complementar a documentação do pré-requisito cirúrgico antes da submissão final do pedido.`
+ :`No preenchimento atual, o caso ainda não preenche de forma completa os requisitos mínimos para solicitação do imunobiológico.`;
+ return [
+ 'RELATÓRIO MÉDICO','','Paciente de '+idade+' anos, em acompanhamento por '+diagnostico+'. '+resumoLivre+' Atualmente apresenta '+nps+'. Refere ainda '+achados+' Impacto importante na qualidade de vida com SNOT-22 = '+snot+'.','',
+ linhaTempo,'','Tratamentos prévios e falhas terapêuticas: '+tratamentos,'',
+ justificativaCirurgia+' Dessa forma, avalio indicação de '+imuno+', por preencher critérios para uso de imunobiológico conforme diretrizes brasileira e europeias:','',
+ makeChecklistLine(yesNo($('c3').checked),'Impacto da sinusite na qualidade de vida, pontuação do SNOT-22 = '+snot+' (alterado quando SNOT-22 > 40)'),
+ makeChecklistLine(yesNo($('c2').checked),'Uso de corticoide oral / sistêmico em crises ou contraindicação ao seu uso (considerado alterado quando há necessidade recorrente de corticoterapia sistêmica)'),
+ makeChecklistLine(yesNo($('c5').checked),'Asma / bronquite'),
+ makeChecklistLine(yesNo($('c4').checked),'Teste de olfato (alterado quando presente anosmia / hiposmia clinicamente relevante)'),
+ makeChecklistLine(yesNo($('c1').checked),'Inflamação tipo 2 (eosinófilos teciduais = '+histologia+'; eosinófilos séricos = '+eos+') (alterado quando eosinófilos teciduais ≥ 10 por campo e/ou eosinófilos séricos ≥ 150 células/µL)'),
+ '',
+ 'No presente caso, o paciente encontra-se '+statusCir+'. A pontuação final foi de '+criterioCount+' dos 5 critérios clínicos. '+conclusao,'',
+ 'Referência bibliográfica:',
+ 'Anselmo-Lima WT, Romano FR, Tamashiro E, Roithmann R, Dinarte VRP, et al. Brazilian guideline for the use of immunobiologicals in chronic rhinosinusitis with nasal polyps 2024 update. Braz J Otorhinolaryngol. 2024 May-Jun;90(3):101394.',
+ 'Orlandi RR, Kingdom TT, Hwang PH, Smith TL, Alt JA, Baroody FM, et al. International Consensus Statement on Allergy and Rhinology: Rhinosinusitis. Int Forum Allergy Rhinol. 2016 Feb;6 Suppl 1:S22-209. doi: 10.1002/alr.21695.',
+ 'Fokkens WJ, Lund VJ, Hopkins C, Hellings PW, Kern R, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020. Rhinology. 2020 Feb 20;58(Suppl S29):1-464. doi: 10.4193/Rhin20.600.',
+ 'Fokkens WJ, Lund V, Bachert C, Mullol J, Bjermer L, et al. EUFOREA consensus on biologics for CRSwNP with or without asthma. Allergy. 2019 Dec;74(12):2312-2319. doi: 10.1111/all.13875.','','________________________________________','Assinatura / carimbo'
+ ].join('\n');
+}
+
+function exportWord(){
+ const content=laudoExtenso().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Relatório médico CRSwNP</title><style>body{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.5;color:#18364d}h1{color:#1f4f7a;font-size:18pt}.tag{display:inline-block;background:#e0b128;color:#fff;padding:5px 9px;border-radius:3px;font-weight:700;margin-bottom:10px}</style></head><body><div class="tag">Relatório médico</div><h1>Biologics Indication Assistant - BiA</h1><div>${content}</div><p style="margin-top:18px;font-size:10pt;color:#6b7d8f">Documento gerado sem nome e sem prontuário. Hi5 all rights reserved.</p></body></html>`;
+ const blob=new Blob(['\ufeff',html],{type:'application/msword'}), url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download='relatorio_medico_bia.doc'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+
+async function onPdf(){
+ updateUI();
+ await saveToSheet(baseSummary(),'pdf_resumido');
+ printPdfAnonymous();
+}
+
+function showLaudoArea(){ $('detailsSection').classList.remove('hidden'); $('detailsSection').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+async function onGenerateLaudo(){
+ if(!$('lgpdConsent').checked){ alert('Para gerar o relatório, é necessário marcar a ciência sobre privacidade.'); return; }
+ const payload=Object.assign(baseSummary(),{
+  idade:val('idade'),
+  dataLaudo:val('dataLaudo'),
+  diagnostico:val('diagnostico'),
+  imunobiologico:val('imunobiologico'),
+  apresentacao:val('apresentacao'),
+  snot22:val('snot22'),
+  nps:val('nps'),
+  eos:val('eos'),
+  histologia:val('histologia'),
+  resumoLivre:val('resumoLivre'),
+  linhaTempo:val('linhaTempo'),
+  tratamentos:val('tratamentos'),
+  achados:val('achados'),
+  justificativaCirurgia:val('justificativaCirurgia'),
+  consentimento:'Sim'
+ });
+ await saveToSheet(payload,'relatorio_word');
+ exportWord();
+}
+
+function fillExample(){
+ $('cirurgiaPrevia').checked=true; $('naoPodeOperar').checked=false; $('c1').checked=true; $('c2').checked=true; $('c3').checked=true; $('c4').checked=true; $('c5').checked=false;
+ $('idade').value='38'; $('imunobiologico').value='Dupilumabe'; $('apresentacao').value='Dupilumab (Dupixent 300 mg) por via subcutânea a cada duas semanas'; $('snot22').value='61'; $('nps').value='NPS 8 de 8'; $('eos').value='610'; $('histologia').value='18';
+ $('resumoLivre').value='Paciente previamente hígido, submetido a 2 cirurgias endoscópicas endonasais, com recidiva do quadro de polipose nasal e sem controle adequado com tratamento medicamentoso. Refere anosmia e cefaleia constante importante.';
+ $('linhaTempo').value='2019 - Diagnóstico de rinossinusite crônica com polipose nasossinusal.\n2020 - Primeira sinusectomia por ausência de controle com tratamento tópico após tratamento medicamentoso.\n2023 - Segunda cirurgia, sinusectomia ampla tipo FULL HOUSE, por ausência de controle após tratamento cirúrgico prévio.\n2025 - Recidiva extensa mesmo com tratamento cirúrgico, uso de corticoide sistêmico em crises e obstrução nasal importante.';
+ $('tratamentos').value='Pulmicort nasal, tratamento tópico contínuo, cursos de corticoide sistêmico para crises e duas cirurgias endoscópicas endonasais prévias.';
+ $('achados').value='anosmia, cefaleia importante, obstrução completa à esquerda e quase completa à direita.';
+ $('justificativaCirurgia').value='Até o momento, não há evidência científica de que a realização de uma terceira cirurgia consiga controlar a doença e evitar nova recidiva.';
+ $('lgpdConsent').checked=true;
+ updateUI();
+}
+
+document.querySelectorAll('input[type="checkbox"]').forEach(el=>el.addEventListener('change',updateUI));
+$('btnPdf').addEventListener('click',onPdf);
+$('btnOpenLaudo').addEventListener('click',showLaudoArea);
+$('btnGerarLaudo').addEventListener('click',onGenerateLaudo);
+$('btnExemplo').addEventListener('click',fillExample);
+updateUI();
+})();
+</script>
+</body>
+</html>
